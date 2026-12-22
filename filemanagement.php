@@ -11,6 +11,9 @@ $msg='';
 $dump=array();
 if ($config['auto_delete']==1) $msg=AutoDelete();
 get_sql_encodings(); // get possible sql charsets and also get default charset
+if (!function_exists("get_magic_quotes_gpc")) {
+	function get_magic_quotes_gpc() { return false; }
+}
 //0=Datenbank  1=Struktur
 $action=(isset($_GET['action'])) ? $_GET['action'] : 'files';
 $kind=(isset($_GET['kind'])) ? $_GET['kind'] : 0;

@@ -4,6 +4,9 @@ if (version_compare(PHP_VERSION, '5.3.0') >= 0) {
     error_reporting(E_ALL & ~E_DEPRECATED & ~E_NOTICE);
 }
 
+if (!function_exists("get_magic_quotes_gpc")) {
+	function get_magic_quotes_gpc() { return false; }
+}
 if (function_exists("date_default_timezone_set")) date_default_timezone_set(@date_default_timezone_get());
 //Konstanten
 if (!defined('MSD_VERSION')) define('MSD_VERSION','1.24.4');
