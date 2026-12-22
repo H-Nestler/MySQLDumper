@@ -1359,7 +1359,7 @@ function trim_deep($value)
  *
  * @return boolean
  */
-function fetchFileFromURL($url, $file, $local_path = './data/', $local_file)
+function fetchFileFromURL($url, $file, $local_path = './data/', $local_file = '(NULL)')
 {
     $data = fetchFileDataFromURL($url . $file);
     if ($data) {
