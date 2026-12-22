@@ -53,7 +53,7 @@ else
 	//$_POST-Parameter lesen
 	$dump['kommentar']=(isset($_GET['comment'])) ? urldecode($_GET['comment']):'';
 	if (isset($_POST['kommentar'])) $dump['kommentar']=urldecode($_POST['kommentar']);
-	if (!function_exists("get_magic_quotes_gpc"))
+	if (function_exists("get_magic_quotes_gpc"))
 		if (get_magic_quotes_gpc())
 			$dump['kommentar']=stripslashes($dump['kommentar']);
 	$dump['backupdatei']=(isset($_POST['backupdatei'])) ? $_POST['backupdatei']:'';
